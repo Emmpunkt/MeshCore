@@ -64,10 +64,10 @@ public:
   void attachDynamicPrefs(KeyValueStore* prefs) { }  // no-op
   uint32_t getResetReason() const override;
   uint8_t getShutdownReason() const override;
+  const char* getResetReasonString(uint32_t reason) override;
 
 #ifdef NRF52_POWER_MANAGEMENT
   uint16_t getBootVoltage() override { return boot_voltage_mv; }
-  const char* getResetReasonString(uint32_t reason) override;
   const char* getShutdownReasonString(uint8_t reason) override;
   bool isPwrMgtInitialised() const override { return pwrmgt_initialised; }
   #ifdef PWRMGT_LPCOMP_AIN
