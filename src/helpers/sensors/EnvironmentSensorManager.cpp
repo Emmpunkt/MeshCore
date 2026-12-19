@@ -546,6 +546,10 @@ static void bsec_save_state() {
 static uint8_t init_bme680_bsec(TwoWire* wire, uint8_t addr) {
   bsec_iaq.begin(addr, *wire);
   if (bsec_iaq.bsecStatus != BSEC_OK) return 0;
+  // bsecStatus only reflects the algorithm library; a non-BME68x chip at this
+  // address (e.g. BME280, chip id 0x60) is reported via bme68xStatus. Without
+  // this check the BSEC entry claims the address and the BME280 is never tried.
+  if (bsec_iaq.bme68xStatus != BME68X_OK) return 0;
 
   bsec_iaq.setConfig(bsec_config_iaq);
   if (bsec_iaq.bsecStatus != BSEC_OK) return 0;
